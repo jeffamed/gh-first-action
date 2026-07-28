@@ -1,0 +1,28 @@
+name: Deployment Project
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the sources project
+        uses: actions/checkout@v7
+      - name: Install nodeJs
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Run deployment
+        run: npm test
+  deploy:
+    needs: [test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the sources project
+        uses: actions/checkout@v7
+      - name: Install nodeJs
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Execute deployment
+        uses: echo "Deploying..."
