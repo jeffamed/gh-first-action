@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: 22
       - name: Execute deployment
-        uses: echo "Deploying..."
+        run: echo "Deploying..."
